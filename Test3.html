@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuovo Test: Valutazione e Progettazione Educativa (Capitolo 3)</title>
+    <style>
+        /* CSS Generali */
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        .quiz-container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #007bff;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .question-block {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-left: 5px solid #007bff;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+        .question-number {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #007bff;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .question-text {
+            font-size: 1.1em;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        /* CSS per Interazione */
+        .answer-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+            border: 1px solid #eee;
+            touch-action: manipulation; 
+        }
+        .answer-option:hover {
+            background-color: #e9f7ff;
+        }
+        .answer-option input[type="radio"] {
+            margin-right: 15px;
+            min-width: 24px; 
+            min-height: 24px;
+            -webkit-appearance: radio; 
+            cursor: pointer;
+            transform: none; 
+        }
+
+        /* CSS per Risultati */
+        #submitBtn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 30px;
+        }
+        #submitBtn:hover {
+            background-color: #218838;
+        }
+        #results {
+            margin-top: 40px;
+            padding: 20px;
+            border: 2px solid #007bff;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.4em;
+            font-weight: bold;
+            display: none; 
+        }
+        .correct {
+            background-color: #d4edda;
+            border-color: #155724;
+            color: #155724;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            border-color: #721c24;
+            color: #721c24;
+        }
+        .result-details {
+            margin-top: 20px;
+            font-size: 0.9em;
+            font-weight: normal;
+            text-align: left;
+        }
+        .result-details p {
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .result-details .correct-answer {
+            background-color: #d4edda;
+            border-left: 5px solid #28a745;
+        }
+        .result-details .user-answer {
+            background-color: #f8d7da;
+            border-left: 5px solid #dc3545;
+        }
+        .result-details .not-answered {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>Nuovo Test: Valutazione e Progettazione Educativa (Capitolo 3)</h1>
+    <form id="quizForm">
+        
+        <div class="question-block" data-question-id="1">
+            <span class="question-number">Domanda 1</span>
+            <p class="question-text">In quale momento del processo formativo si colloca la **Valutazione in itinere** e con quale scopo principale?</p>
+            <label class="answer-option">
+                <input type="radio" name="q1" value="A"> Al termine del progetto, per analizzare i risultati finali.
+            </label>
+            <label class="answer-option">
+                <input type="radio" name="q1" value="B"> Prima dell'inizio, per definire obiettivi e strategie.
+            </label>
+            <label class="answer-option">
+                <input type="radio" name="q1" value="C"> **Durante lo svolgimento**, per monitorare l'andamento e controllare come stanno andando le cose.
+            </label>
+        </div>
+
+        <div class="question-block" data-question-id="2">
+            <span class="question-number">Domanda 2</span>
+            <p class="question-text">Qual è la differenza fondamentale tra la **Programmazione** e la **Progettazione** didattica nel contesto dell'autonomia scolastica?</p>
+            <label class="answer-option">
+                <input type="radio" name="q2" value="A"> La Programmazione è un'attività che coinvolge insegnanti e formatori, adattando le linee guida ai bisogni reali.
+            </label>
+            <label class="answer-option">
+                <input type="radio" name="q2" value="B"> La **Programmazione è decisa "dall'alto"** (politica), mentre la **Progettazione coinvolge i docenti** che la adattano al contesto.
+            </label>
+            <label class="answer-option">
+                <input type="radio" name="q2" value="C"> Non vi è alcuna differenza, i termini sono intercambiabili e si riferiscono allo stesso atto di pianificazione.
+            </label>
+        </div>
+
+        <div class="question-block" data-question-id="3">
+            <span class="question-number">Domanda 3</span>
+            <p class="question-text">Qual è considerata la **prima e più importante fase metodologica** nell'attività di progettazione educativa?</p>
+            <label class="answer-option">
+                <input type="radio" name="q3" value="A"> La definizione degli obiettivi di apprendimento specifici.
+            </label>
+            <label class="answer-option">
+                <input type="radio" name="q3" value="B"> La **Analisi dei bisogni formativi** (del committente, del cliente e del formatore).
+            </label>
+            <label class="answer-option">
+                <input type="radio" name="q3" value="C"> La predisposizione degli strumenti di monitoraggio e verifica.
+            </label>
+        </div>
+
+        <div class="question-block" data-question-id="4">
+            <span class="question-number">Domanda 4</span>
+            <p class="question-text">Nella logica della **Razionalità Tecnica** (Castoldi, 2012), come sono concepite le fasi di progettazione, attuazione e valutazione?</p>
+            <label class="answer-option">
+                <input type="radio" name="q4" value="A"> Come fasi ricorsive e circolari, dove l'imprevisto è occasione di apprendimento.
+            </label>
+            <label class="answer-option">
+                <input type="radio" name="q4" value="B"> Come un **processo lineare e rigido** (logica ingegneristica), dove ogni fase segue l'altra in modo prevedibile.
+            </label>
+            <label class="answer-option">
+                <input type="radio" name="q4" value="C"> Come un processo "pesante" e profondo, focalizzato sulla crescita della persona.
+            </label>
+        </div>
+
+        <div class="question-block" data-question-id="5">
+            <span class="question-number">Domanda 5</span>
+            <p class="question-text">In fase di valutazione, cosa si intende con il concetto di **Efficienza**?</p>
+            <label class="answer-option">
+                <input type="radio" name="q5" value="A"> Misurare quanto sono stati raggiunti gli obiettivi stabiliti (Efficacia).
+            </label>
+            <label class="answer-option">
+                <input type="radio" name="q5" value="B"> Verificare **come sono state usate le risorse** (tempo, soldi, personale) per ottenere i risultati.
+            </label>
+            <label class="answer-option">
+                <input type="radio" name="q5" value="C"> Analizzare i benefici a lungo termine per i destinatari (Outcome).
+            </label>
+        </div>
+
+        <div class="question-block" data-question-id="6">
+            <span class="question-number">Domanda 6</span>
+            <p class="question-text">Quale concetto valutativo, tra **Output**, **Outcome** e **Outreach**, si riferisce agli **effetti sul contesto sociale e istituzionale**?</p>
+            <label class="answer-option">
+                <input type="radio" name="q6" value="A"> **Outreach**.
+            </label>
+            <label class="answer-option">
+                <input type="radio" name="q6" value="B"> Output (risultati immediati).
+            </label>
+            <label class="answer-option">
+                <input type="radio" name="q6" value="C"> Outcome (benefici a lungo termine).
+            </label>
+        </div>
+
+        <div class="question-block" data-question-id="7">
+            <span class="question-number">Domanda 7</span>
+            <p class="question-text">Qual è la differenza tra **Progetto Educativo di Servizio** (macroprogettazione) e **Progetto Educativo del Nido** (microprogettazione)?</p>
+            <label class="answer-option">
+                <input type="radio" name="q7" value="A"> Il Progetto di Servizio descrive la vita quotidiana e le attività (micro), mentre quello del Nido stabilisce valori e linee guida (macro).
+            </label>
+            <label class="answer-option">
+                <input type="radio" name="q7" value="B"> Sono la stessa cosa; entrambi definiscono l'identità educativa del servizio.
+            </label>
+            <label class="answer-option">
+                <input type="radio" name="q7" value="C"> Il **Progetto di Servizio definisce i valori generali** (macro), mentre quello **del Nido descrive la vita reale e le attività** (micro).
+            </label>
+        </div>
+
+        <div class="question-block" data-question-id="8">
+            <span class="question-number">Domanda 8</span>
+            <p class="question-text">Secondo Dewey (1939), in che modo la valutazione si inserisce in ogni azione umana?</p>
+            <label class="answer-option">
+                <input type="radio" name="q8" value="A"> È un momento separato, utile solo a dare un voto finale all'azione compiuta.
+            </label>
+            <label class="answer-option">
+                <input type="radio" name="q8" value="B"> Ogni azione che non sia automatica **implica una valutazione**, aiutando a capire e migliorare ciò che facciamo.
+            </label>
+            <label class="answer-option">
+                <input type="radio" name="q8" value="C"> È necessaria solo in caso di fallimento o di risultato non atteso.
+            </label>
+        </div>
+        
+        <button type="button" id="submitBtn">Verifica Risultati</button>
+    </form>
+    
+    <div id="results">
+        <p id="scoreText"></p>
+        <div id="summary" class="result-details"></div>
+    </div>
+</div>
+
+<script>
+    const questions = {
+        // Nuove domande basate sul PDF "capitolo 3 monitoraggio 2.pdf"
+        "q1": { 
+            correct: "C", 
+            text: "Durante lo svolgimento, per monitorare l'andamento e controllare come stanno andando le cose.",
+            [span_0](start_span)rationale: "La valutazione in itinere è il momento che avviene durante lo svolgimento del progetto e ha la funzione di monitoraggio continuo[span_0](end_span)."
+        },
+        "q2": { 
+            correct: "B", 
+            text: "La Programmazione è decisa 'dall'alto' (politica), mentre la Progettazione coinvolge i docenti che la adattano al contesto.",
+            rationale: "La Programmazione ha un carattere più politico e 'dall'alto', non coinvolgendo direttamente i docenti. [span_1](start_span)La Progettazione è invece un'attività che coinvolge insegnanti e formatori per adattare le linee guida ai bisogni reali degli studenti[span_1](end_span)."
+        },
+        "q3": { 
+            correct: "B", 
+            text: "La Analisi dei bisogni formativi (del committente, del cliente e del formatore).",
+            [span_2](start_span)rationale: "L'Analisi dei bisogni formativi è la prima e più importante fase metodologica, in cui si raccolgono informazioni sulle necessità di committente, cliente e formatore[span_2](end_span)."
+        },
+        "q4": { 
+            correct: "B", 
+            text: "Come un processo lineare e rigido (logica ingegneristica), dove ogni fase segue l'altra in modo prevedibile.",
+            [span_3](start_span)rationale: "La logica della Razionalità Tecnica si basa su una linearità rigida e prevedibile tra progettazione, attuazione e valutazione, cercando di controllare tutte le variabili[span_3](end_span)."
+        },
+        "q5": { 
+            correct: "B", 
+            text: "Verificare come sono state usate le risorse (tempo, soldi, personale) per ottenere i risultati.",
+            [span_4](start_span)[span_5](start_span)rationale: "L'Efficienza valuta l'uso delle risorse (tempo, soldi, personale) per ottenere i risultati, mentre l'Efficacia valuta il raggiungimento degli obiettivi[span_4](end_span)[span_5](end_span)."
+        },
+        "q6": { 
+            correct: "A", 
+            text: "Outreach.",
+            [span_6](start_span)rationale: "La fase di valutazione confronta Output (risultati immediati), Outcome (benefici a lungo termine) e Outreach (effetti sul contesto sociale e istituzionale)[span_6](end_span)."
+        },
+        "q7": { 
+            correct: "C", 
+            text: "Il Progetto di Servizio definisce i valori generali (macro), mentre quello del Nido descrive la vita reale e le attività (micro).",
+            [span_7](start_span)[span_8](start_span)rationale: "Il Progetto Educativo di Servizio è la macroprogettazione (valori e linee guida), mentre il Progetto Educativo del Nido è la microprogettazione che descrive la vita reale, gli spazi e le attività[span_7](end_span)[span_8](end_span)."
+        },
+        "q8": { 
+            correct: "B", 
+            text: "Ogni azione che non sia automatica implica una valutazione, aiutando a capire e migliorare ciò che facciamo.",
+            [span_9](start_span)rationale: "Secondo Dewey (1939), ogni azione che non sia automatica implica una valutazione; valutare è una parte naturale di ogni attività umana che aiuta a capire e migliorare[span_9](end_span)."
+        }
+    };
+
+    const form = document.getElementById('quizForm');
+    const resultsDiv = document.getElementById('results');
+    const scoreText = document.getElementById('scoreText');
+    const summary = document.getElementById('summary');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // Funzione principale per la verifica delle risposte
+    function checkAnswers() {
+        let score = 0;
+        const totalQuestions = Object.keys(questions).length;
+        let summaryHTML = '';
+
+        for (let i = 1; i <= totalQuestions; i++) {
+            const qName = `q${i}`;
+            const questionBlock = document.querySelector(`[data-question-id="${i}"]`);
+            const selectedOption = document.querySelector(`input[name="${qName}"]:checked`);
+            
+            const correctAnswerValue = questions[qName].correct;
+            const correctAnswerText = document.querySelector(`input[name="${qName}"][value="${correctAnswerValue}"]`).parentNode.textContent.trim();
+            
+            const rationale = questions[qName].rationale || 'Nessuna spiegazione disponibile.';
+
+            // Verifica della risposta
+            if (selectedOption && selectedOption.value === correctAnswerValue) {
+                score++;
+                questionBlock.style.borderLeftColor = '#28a745';
+                summaryHTML += `
+                    <p class="correct">Domanda ${i}: ✅ Risposta Esatta.</p>
+                    <div class="result-details">
+                        <p style="background-color: #f1f8e9; border-left: 5px solid #66bb6a;">Spiegazione: ${rationale}</p>
+                    </div>
+                `;
+            } else {
+                questionBlock.style.borderLeftColor = '#dc3545';
+                
+                const userSelectionText = selectedOption ? selectedOption.parentNode.textContent.trim() : 'Nessuna risposta data.';
+
+                summaryHTML += `
+                    <p class="${selectedOption ? 'user-answer' : 'not-answered'}">Domanda ${i}: ❌ Risposta Errata. (Corretta: ${correctAnswerValue})</p>
+                    <div class="result-details">
+                        <p class="correct-answer">Risposta esatta: ${correctAnswerText}</p>
+                        <p style="background-color: #f1f8e9; border-left: 5px solid #66bb6a;">Spiegazione: ${rationale}</p>
+                        ${selectedOption ? `<p class="user-answer">La tua scelta: ${userSelectionText}</p>` : `<p class="not-answered">Nessuna risposta data.</p>`}
+                    </div>
+                `;
+            }
+        }
+
+        const percentage = (score / totalQuestions) * 100;
+        let statusColor = percentage >= 80 ? '#28a745' : '#dc3545';
+        
+        scoreText.innerHTML = `Hai risposto correttamente a ${score} domande su ${totalQuestions} (${percentage.toFixed(2)}%).`;
+        scoreText.style.color = statusColor;
+        resultsDiv.style.borderColor = statusColor;
+        summary.innerHTML = summaryHTML;
+        resultsDiv.style.display = 'block';
+
+        // Disabilita il pulsante e le opzioni dopo la verifica
+        submitBtn.disabled = true;
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.disabled = true;
+        });
+    }
+
+    submitBtn.addEventListener('click', checkAnswers);
+</script>
+
+</body>
+</html>
